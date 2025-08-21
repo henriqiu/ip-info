@@ -1,0 +1,253 @@
+:root {
+  --bg: linear-gradient(135deg,#eef2ff,#dbeafe,#e0f2fe);
+  --text: #222;
+  --card-bg: #fff;
+  --input-bg: #fff;
+  --input-border: #ccc;
+  --btn-secondary-bg: #e5e7eb;
+  --btn-secondary-text: #222;
+  --history-bg: #bfdbfe;
+  --history-text: #1e3a8a;
+  --success: #16a34a;
+  --error: #dc2626;
+}
+
+[data-theme="dark"] {
+  --bg: linear-gradient(135deg,#0f172a,#1e293b,#111827);
+  --text: #eee;
+  --card-bg: #1f2937;
+  --input-bg: #374151;
+  --input-border: #555;
+  --btn-secondary-bg: #374151;
+  --btn-secondary-text: #eee;
+  --history-bg: #2563eb;
+  --history-text: #fff;
+  --success: #22c55e;
+  --error: #f87171;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: all 0.5s ease;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  color: #2563eb;
+}
+
+header p {
+  opacity: 0.8;
+}
+
+/* Tema toggle */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.theme-toggle button {
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+  border: none;
+  border-radius: 10px;
+  padding: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.theme-toggle button:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* Caixa de busca */
+.search-box {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.search-box input {
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--input-border);
+  width: 220px;
+  background: var(--input-bg);
+  color: var(--text);
+  transition: all 0.3s;
+}
+
+/* Botões */
+button.btn-primary {
+  background: #2563eb;
+  color: white;
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+button.btn-primary:hover {
+  transform: scale(1.05);
+  background: #1d4ed8;
+}
+
+button.btn-secondary {
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+}
+
+button.btn-secondary:hover {
+  opacity: 0.85;
+  transform: scale(1.05);
+}
+
+/* Histórico */
+.history {
+  background: rgba(255,255,255,0.1);
+  padding: 1rem;
+  border-radius: 15px;
+  margin-bottom: 2rem;
+  max-width: 400px;
+  width: 100%;
+  animation: fadeIn 1s ease;
+}
+
+.history h2 {
+  margin-bottom: 1rem;
+}
+
+.history-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.history-item button {
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  background: var(--history-bg);
+  color: var(--history-text);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.history-item button:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* Remover botão do histórico */
+.remove-btn {
+  background: var(--error);
+  color: white;
+  padding: 0.2rem 0.5rem;
+  border-radius: 50%;
+  font-size: 0.8rem;
+}
+
+.remove-btn:hover {
+  opacity: 0.8;
+  transform: scale(1.1);
+}
+
+/* Card de informações */
+.card {
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: 15px;
+  box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+  max-width: 400px;
+  width: 100%;
+  text-align: left;
+  animation: fadeIn 1.2s ease;
+  transition: all 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 10px 20px rgba(0,0,0,0.2);
+}
+
+.card h2 {
+  margin-bottom: 1rem;
+  color: #2563eb;
+}
+
+.card p {
+  margin: 0.4rem 0;
+}
+
+/* Botão do Google Maps */
+.btn-map {
+  display: block;
+  text-align: center;
+  margin-top: 1.5rem;
+  background: #16a34a;
+  color: white;
+  text-decoration: none;
+  padding: 0.7rem;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-map:hover {
+  background: #15803d;
+  transform: scale(1.05);
+}
+
+/* Notificações */
+.notification {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  font-weight: 600;
+  color: white;
+  animation: fadeIn 0.5s ease;
+  z-index: 100;
+}
+
+.notification.success { background: var(--success); }
+.notification.error { background: var(--error); }
+
+/* Mensagens de loading/erro */
+.loading, .error {
+  text-align: center;
+  margin-top: 4rem;
+  font-size: 1.2rem;
+  animation: fadeIn 0.8s ease;
+}
